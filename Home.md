@@ -4,6 +4,7 @@
 
 This open source Node.js application provides a sample implementation for syncing data into Genesys Knowledge.
 You can customize it to create your custom connectors between your own knowledge management solution and Genesys Knowledge.
+Running the application will perform one synchronization operation. For periodic synchronization, customers have to setup a way (e.g.: a cron job) that will start and run the knowledge connector application with the desired frequency.
 
 ## Common use cases:
 - Sync articles from 3rd party Knowledge Bases to Genesys Knowledge
@@ -49,3 +50,10 @@ a data loader class that implements the Loader interface.
 ## Structure
 
 ![Structure](images/structure.png)
+
+## Synchronization
+Performing a synchronization will pull new and updated entities from the source into Genesys Knowledge. It will also delete existing entities that got removed from the source. The application is capable of recognizing already synced entities and thus they won't be duplicated.
+
+Changes done to the synced entities in Genesys knowledge will be overwritten by the source entities during the sync process. This is a one way synchronization, meaning changes done in Genesys Knowledge won't affect the source entities.
+
+A synced entity is recognized by an external id, that is a combination of EXTERNAL_ID_PREFIX config constant and the entity's id in the source. It is possible to sync from multiple sources to one single Genesys Knowledge Base by using different EXTERNAL_ID_PREFIX-es and multiple knowledge connector app instances.

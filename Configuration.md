@@ -134,6 +134,17 @@ NAME_CONFLICT_SUFFIX=
 ```
 # Base url for relative image urls
 RELATIVE_IMAGE_BASE_URL=
+# Instead of uploading the images to Genesys Cloud, the original image urls will be kept during sync. The RELATIVE_IMAGE_BASE_URL will be used to modify relative image urls.
+Values: 'true' or 'false'. Default 'false'. 
+DISABLE_IMAGE_UPLOAD=
+```
+
+#### Allow image loading from local filesystem
+
+```
+# When enabled, image tags with "file:" are processed and uploaded to destination.
+# Disabled by default.
+ALLOW_IMAGE_FROM_FILESYSTEM=true
 ```
 
 ### Execution timeout
@@ -141,4 +152,33 @@ RELATIVE_IMAGE_BASE_URL=
 ```
 # Terminates the application after the set timeout in seconds has been reached. Optional
 KILL_AFTER_LONG_RUNNING_SECONDS=
+```
+
+#### Fetch certain entity types only
+
+```
+# Fetch articles from 3rd party. Values: 'true' or 'false'. Default 'true'. 
+FETCH_ARTICLES=
+# Fetch categories from 3rd party. Values: 'true' or 'false'. Default 'true'.
+FETCH_CATEGORIES=
+# Fetch labels from 3rd party. Values: 'true' or 'false'. Default 'true'.
+FETCH_LABELS=
+```
+
+#### Update links
+
+```
+# Update document links, so they point to their synced document counterpart in destination instead of source. Values: 'true' or 'false'. Default 'false'.
+UPDATE_DOCUMENT_LINKS=
+# Generate and attach an external url field to the articles that will point to the article in the source system. Values: 'true' or 'false'. Default 'false'.
+BUILD_EXTERNAL_URLS=
+```
+
+#### Attachment (image) download allow-list
+
+```
+# Comma-separated list of domains names. If specified, images are downloaded only from these source domains (or their subdomains)
+# and uploaded to the destination. Images from other domains are not downloaded and their urls are left unchanged. If left empty,
+# images are downloaded from any domains. Example value: api-cdn.mypurecloud.com,api-cdn.mypurecloud.de
+ATTACHMENT_DOMAIN_ALLOW_LIST=
 ```

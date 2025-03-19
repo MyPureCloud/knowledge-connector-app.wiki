@@ -33,10 +33,11 @@ For API-based systems, you need to configure the base URL of the API and Client 
 When the app is run, it performs the following actions:
 
 1. Fetches data from source system
-2. Transforms data into Genesys Knowledge format
-3. Uploads new images
-4. Uploads new and updated articles to the target Knowledge Base
-5. Removes articles from target Knowledge Base which have been deleted from the source system since the last run of the app
+2. Filters the necessary data before processing
+3. Transforms data into Genesys Knowledge format
+4. Uploads new images
+5. Uploads new and updated articles to the target Knowledge Base
+6. Removes articles from target Knowledge Base which have been deleted from the source system since the last run of the app
 
 [[Run]]
 
@@ -57,3 +58,5 @@ Performing a synchronization will pull new and updated entities from the source 
 Changes done to the synced entities in Genesys knowledge will be overwritten by the source entities during the sync process. This is a one way synchronization, meaning changes done in Genesys Knowledge won't affect the source entities.
 
 A synced entity is recognized by an external id, that is a combination of EXTERNAL_ID_PREFIX config constant and the entity's id in the source. It is possible to sync from multiple sources to one single Genesys Knowledge Base by using different EXTERNAL_ID_PREFIX-es and multiple knowledge connector app instances.
+
+By applying predetermined conditions, a Filter task selectively eliminates entities from the processing workflow.

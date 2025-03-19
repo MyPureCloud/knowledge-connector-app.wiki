@@ -139,6 +139,14 @@ Values: 'true' or 'false'. Default 'false'.
 DISABLE_IMAGE_UPLOAD=
 ```
 
+#### Relative link handling
+
+```
+# Base url for relative link
+# All relative links are amended with the given base URL
+RELATIVE_LINK_BASE_URL=
+```
+
 #### Allow image loading from local filesystem
 
 ```
@@ -181,4 +189,22 @@ BUILD_EXTERNAL_URLS=
 # and uploaded to the destination. Images from other domains are not downloaded and their urls are left unchanged. If left empty,
 # images are downloaded from any domains. Example value: api-cdn.mypurecloud.com,api-cdn.mypurecloud.de
 ATTACHMENT_DOMAIN_ALLOW_LIST=
+```
+
+#### Compare mode
+
+```
+# Values: 'None', 'ModificationDate', or 'Content'. Default is 'ModificationDate'.
+# When set to 'None', all articles will be updated without comparison.
+# When set to 'ModificationDate', only articles that have been updated since the last sync will be updated.
+# When set to 'Content', only articles with detected content differences will be updated.
+
+COMPARE_MODE=
+```
+
+#### Log level
+
+```
+# Set log level Values: 'info' or 'debug'. Default 'info'.
+LOG_LEVEL=
 ```
